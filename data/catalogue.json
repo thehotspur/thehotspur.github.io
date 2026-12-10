@@ -1,0 +1,54 @@
+{
+  "spurs": [
+    {
+      "name": "backoffice",
+      "repository": "https://github.com/thehotspur/backoffice",
+      "description": "An admin panel for Hotspur apps",
+      "kind": "runtime",
+      "hotspur": ">= 0.1.0 and < 0.2.0",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "backstage",
+      "repository": "https://github.com/thehotspur/backstage",
+      "description": "Development tools for Hotspur apps",
+      "kind": "development",
+      "hotspur": ">= 0.1.0 and < 0.2.0",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "blackbox",
+      "repository": "https://github.com/thehotspur/blackbox",
+      "description": "An error tracker for Hotspur apps",
+      "kind": "runtime",
+      "hotspur": ">= 0.1.0 and < 0.2.0",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "blueprint",
+      "repository": "https://github.com/thehotspur/blueprint",
+      "description": "An API explorer for Hotspur apps",
+      "kind": "development",
+      "hotspur": ">= 0.1.0 and < 0.2.0",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "lively",
+      "repository": "https://github.com/thehotspur/lively",
+      "description": "Live views for Hotspur apps",
+      "kind": "runtime",
+      "hotspur": ">= 0.1.0 and < 0.2.0",
+      "versions": [
+        "0.1.0"
+      ]
+    }
+  ]
+}

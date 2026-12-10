@@ -1,0 +1,27 @@
+{# SPDX-License-Identifier: Apache-2.0 #}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set summaryText = (description | default(site.params.description)) | strip_tags %}
+  <title>{% if title and title != "Hotspur" %}{{ title | strip_tags }} · Hotspur{% else %}Hotspur · {{ site.params.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ summaryText }}">
+  <meta name="theme-color" content="#211C1B">
+  <link rel="canonical" href="{{ site.base_url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.base_url }}{{ page.url }}">
+  <meta property="og:title" content="{% if title %}{{ title | strip_tags }} · Hotspur{% else %}Hotspur{% endif %}">
+  <meta property="og:description" content="{{ summaryText }}">
+  <meta property="og:image" content="{{ site.base_url }}/assets/social.png">
+  <link rel="icon" href="/assets/logo-icon-orange.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="{{ '/css/site.css' | asset }}">
+</head>
+<body>
+  {% include "partials/header.html.tuck" %}
+  <main id="main">
+    {% block body %}{{ content | safe }}{% endblock %}
+  </main>
+  {% include "partials/footer.html.tuck" %}
+</body>
+</html>

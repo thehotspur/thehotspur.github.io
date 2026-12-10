@@ -1,0 +1,11 @@
+name = "hotspur_site"
+version = "1.0.0"
+description = "The Hotspur website"
+licences = ["Apache-2.0"]
+repository = { type = "github", user = "thehotspur", repo = "thehotspur.github.io" }
+
+[dependencies]
+pooka_stdlib = ">= 0.6.0 and < 1.0.0"
+jinks = ">= 1.1.0 and < 2.0.0"
+
+[dev-dependencies]

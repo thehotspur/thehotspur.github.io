@@ -1,0 +1,42 @@
+---
+title = "Hotspur"
+---
+{# SPDX-License-Identifier: Apache-2.0 #}{% extends "base.html.tuck" %}
+{% block body %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Version {{ site.params.version }}</p>
+      <h1>Build for the web in <span class="accent">Pooka</span>.</h1>
+      <p class="lede">Hotspur is a web framework for Pooka on Whiplash: routes, views, forms, sessions, JSON APIs with OpenAPI, uploads, live updates, models, jobs and mail. Its command-line tool creates an app, serves it while you work, and builds it for production.</p>
+      <pre class="install"><code>{{ site.params.install }}</code></pre>
+      <p class="actions"><a class="button" href="/guides/getting-started/">Get started</a><a class="button quiet" href="/docs/">Read the docs</a></p>
+    </div>
+    <img class="mascot" src="/assets/mascot.png" alt="The Hotspur mascot, in goggles and an orange scarf" width="280">
+  </div>
+</section>
+
+<section class="wrap band">
+  <h2>A first app</h2>
+  <pre><code>hotspur new shop
+cd shop
+hotspur setup
+hotspur serve</code></pre>
+  <p>Open <code>http://127.0.0.1:4000/</code>. Change a file and <code>serve</code> rebuilds the app and reloads the page; a build that fails keeps the last good one running.</p>
+</section>
+
+<section class="wrap cards">
+  <a class="card" href="/guides/">
+    <h3>Guides</h3>
+    <p>From the first route to deploying: views, models, forms, accounts, JSON APIs, uploads, jobs and mail, live updates and testing.</p>
+  </a>
+  <a class="card" href="/docs/">
+    <h3>Docs</h3>
+    <p>Installation, every command of the <code>hotspur</code> tool, the spur format, and the API reference.</p>
+  </a>
+  <a class="card" href="/spurs/">
+    <h3>Spurs</h3>
+    <p>Extensions you add with one command: development tools, an API explorer, an admin panel, live views and an error tracker.</p>
+  </a>
+</section>
+{% endblock %}

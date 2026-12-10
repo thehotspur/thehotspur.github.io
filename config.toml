@@ -1,0 +1,38 @@
+title = "Hotspur"
+base-url = "https://thehotspur.github.io"
+theme = "hotspur"
+output-dir = "public"
+
+[server]
+port = 4185
+
+[params]
+tagline = "A web framework for Pooka on Whiplash."
+description = "Hotspur is a web framework for Pooka on Whiplash: routes, views, forms, sessions, JSON APIs with OpenAPI, uploads, live updates, models, jobs and mail, with a command-line tool that creates, serves and builds your app."
+version = "0.1.0"
+github = "https://github.com/thehotspur/hotspur"
+apiDocs = "https://hotspur.hexdocs.pm/"
+catalogue = "https://github.com/thehotspur/catalogue"
+install = "curl -fsSL https://raw.githubusercontent.com/thehotspur/hotspur/main/install.sh | sh"
+year = 2026
+nav = [{ "label" = "Guides", "url" = "/guides/" }, { "label" = "Docs", "url" = "/docs/" }, { "label" = "Spurs", "url" = "/spurs/" }]
+
+[collections.guides]
+path = "guides"
+sort = "order"
+[collections.guides.defaults]
+layout = "guide"
+
+[collections.docs]
+path = "docs"
+sort = "order"
+[collections.docs.defaults]
+layout = "doc"
+
+[publishing]
+sitemap = true
+search = false
+robots = true
+
+[markdown]
+raw-html = true

@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Build the site and publish it to GitHub Pages: on every push to main, once
+# a day so newly listed spurs appear, and on demand.
+
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: "29"
+      - uses: peregrinefinch/setup-pooka@v1
+        with:
+          pooka-version: "0.5.0"
+      - name: Use the current spur catalogue
+        run: |
+          if curl -fsSL https://raw.githubusercontent.com/thehotspur/catalogue/main/catalogue.json -o catalogue.json \
+             && python3 -c 'import json; assert isinstance(json.load(open("catalogue.json"))["spurs"], list)'; then
+            mv catalogue.json data/catalogue.json
+          else
+            echo "Could not fetch the catalogue; building with the committed copy."
+          fi
+      - run: pooka deps download
+      - run: pooka run -- check
+      - run: pooka run -- build
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

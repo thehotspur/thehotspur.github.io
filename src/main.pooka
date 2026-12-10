@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+
+//// The Hotspur website, built by Jinks: `pooka run -- serve` previews it and
+//// `pooka run -- build` writes it to `public/`.
+
+module main
+
+import jinks
+
+main() {
+  jinks.main()
+}

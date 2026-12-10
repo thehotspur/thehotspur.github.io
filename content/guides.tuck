@@ -1,0 +1,17 @@
+---
+title = "Guides"
+description = "Guides for building web apps with Hotspur, from the first route to deploying."
+---
+{# SPDX-License-Identifier: Apache-2.0 #}{% extends "base.html.tuck" %}
+{% block body %}
+<div class="wrap listing">
+  <p class="kicker">Guides</p>
+  <h1>Build an app, one part at a time</h1>
+  <p class="lede">Each guide builds on the ones before it. Start with getting started.</p>
+  <ol class="entries">
+    {%- for guide in collections.guides %}
+    <li><a href="{{ guide.url }}"><span class="number">{{ loop.index }}</span>{{ guide.title }}</a></li>
+    {%- endfor %}
+  </ol>
+</div>
+{% endblock %}
