@@ -3,6 +3,7 @@ layout = "guide"
 title = "JSON APIs"
 order = 7
 slug = "json-apis"
+description = "An API app answers JSON, checks request bodies against the schemas in its route contracts, and describes itself in OpenAPI."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

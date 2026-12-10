@@ -3,40 +3,41 @@ title = "Hotspur"
 ---
 {# SPDX-License-Identifier: Apache-2.0 #}{% extends "base.html.tuck" %}
 {% block body %}
-<section class="hero">
-  <div class="wrap hero-grid">
+<section class="trailhead">
+  <div class="wrap trailhead-grid">
     <div>
-      <p class="kicker">Version {{ site.params.version }}</p>
-      <h1>Build for the web in <span class="accent">Pooka</span>.</h1>
-      <p class="lede">Hotspur is a web framework for Pooka on Whiplash: routes, views, forms, sessions, JSON APIs with OpenAPI, uploads, live updates, models, jobs and mail. Its command-line tool creates an app, serves it while you work, and builds it for production.</p>
-      <pre class="install"><code>{{ site.params.install }}</code></pre>
-      <p class="actions"><a class="button" href="/guides/getting-started/">Get started</a><a class="button quiet" href="/docs/">Read the docs</a></p>
+      <p class="stamp">Trailhead · v{{ site.params.version }}</p>
+      <h1>Hotspur</h1>
+      <p class="motto">{{ site.params.tagline }}</p>
+      <p class="lede">Routes, views, forms, sessions, JSON APIs with OpenAPI, uploads, live updates, models, jobs and mail. The <code>hotspur</code> tool creates your app, serves it while you work, and builds it for the road.</p>
+      <div class="kit">
+        <p class="kit-label">Pack the tool</p>
+        <pre><code>{{ site.params.install }}</code></pre>
+        <p class="kit-label">Set off</p>
+        <pre><code>hotspur new shop && cd shop
+hotspur setup && hotspur serve</code></pre>
+      </div>
     </div>
-    <img class="mascot" src="/assets/mascot.png" alt="The Hotspur mascot, in goggles and an orange scarf" width="280">
+    <img class="walker" src="/assets/exploring.png" alt="The Hotspur mascot, walking with a satchel" width="360">
   </div>
 </section>
 
-<section class="wrap band">
-  <h2>A first app</h2>
-  <pre><code>hotspur new shop
-cd shop
-hotspur setup
-hotspur serve</code></pre>
-  <p>Open <code>http://127.0.0.1:4000/</code>. Change a file and <code>serve</code> rebuilds the app and reloads the page; a build that fails keeps the last good one running.</p>
+<section class="wrap map">
+  <div class="map-head">
+    <h2>The trail</h2>
+    <p>Sixteen stops from a first route to a deployed app. Each one builds on the stops before it.</p>
+  </div>
+  {% include "partials/trail.html.tuck" %}
 </section>
 
-<section class="wrap cards">
-  <a class="card" href="/guides/">
-    <h3>Guides</h3>
-    <p>From the first route to deploying: views, models, forms, accounts, JSON APIs, uploads, jobs and mail, live updates and testing.</p>
+<section class="wrap crossroads">
+  <a class="post" href="/docs/">
+    <img src="/assets/curious.png" alt="" width="120">
+    <span><strong>Field notes</strong>Installation, every command, the spur formats and the API reference.</span>
   </a>
-  <a class="card" href="/docs/">
-    <h3>Docs</h3>
-    <p>Installation, every command of the <code>hotspur</code> tool, the spur format, and the API reference.</p>
-  </a>
-  <a class="card" href="/spurs/">
-    <h3>Spurs</h3>
-    <p>Extensions you add with one command: development tools, an API explorer, an admin panel, live views and an error tracker.</p>
+  <a class="post" href="/spurs/">
+    <img src="/assets/coding.png" alt="" width="120">
+    <span><strong>Gear</strong>Spurs you add in one command: tools, an API explorer, an admin panel, live views and an error tracker.</span>
   </a>
 </section>
 {% endblock %}

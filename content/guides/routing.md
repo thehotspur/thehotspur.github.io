@@ -3,6 +3,7 @@ layout = "guide"
 title = "Routing"
 order = 2
 slug = "routing"
+description = "Routes connect a method and a path to the action that answers it."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

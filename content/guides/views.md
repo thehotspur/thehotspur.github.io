@@ -3,6 +3,7 @@ layout = "guide"
 title = "Controllers and views"
 order = 3
 slug = "views"
+description = "Actions answer with responses, and most HTML responses come from Tuck templates with layouts and partials."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

@@ -1,18 +1,21 @@
 ---
-title = "Docs"
+title = "Field notes"
 description = "Reference for Hotspur: installation, the command-line tool, spurs, and the API."
 ---
 {# SPDX-License-Identifier: Apache-2.0 #}{% extends "base.html.tuck" %}
 {% block body %}
-<div class="wrap listing">
-  <p class="kicker">Docs</p>
-  <h1>Reference</h1>
-  <p class="lede">What each command does, how spurs are made, and where the API reference lives. To learn Hotspur step by step, read the <a href="/guides/">guides</a>.</p>
-  <ol class="entries">
-    {%- for doc in collections.docs %}
-    <li><a href="{{ doc.url }}"><span class="number">{{ loop.index }}</span>{{ doc.title }}</a></li>
-    {%- endfor %}
-    <li><a href="{{ site.params.apiDocs }}"><span class="number">↗</span>API reference on HexDocs</a></li>
-  </ol>
-</div>
+<section class="wrap page-head">
+  <div>
+    <p class="stamp">Docs</p>
+    <h1>Field notes</h1>
+    <p class="lede">The things to look up on the way: how to install, what each command does, and how spurs are made. To learn Hotspur stop by stop, walk <a href="/guides/">the trail</a>.</p>
+  </div>
+  <img src="/assets/curious.png" alt="The Hotspur mascot, thinking" width="220">
+</section>
+<section class="wrap pages">
+  {%- for doc in collections.docs %}
+  <a class="page-card" href="{{ doc.url }}"><span class="tab">{{ loop.index }}</span><strong>{{ doc.title }}</strong><span>{{ doc.description }}</span></a>
+  {%- endfor %}
+  <a class="page-card" href="{{ site.params.apiDocs }}"><span class="tab">↗</span><strong>API reference</strong><span>Every module and function, on HexDocs.</span></a>
+</section>
 {% endblock %}

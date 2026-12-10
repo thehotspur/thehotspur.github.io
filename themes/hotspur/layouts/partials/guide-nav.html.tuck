@@ -1,8 +1,0 @@
-{# SPDX-License-Identifier: Apache-2.0 #}<nav class="side-nav" aria-label="Guides">
-  <h4><a href="/guides/">Guides</a></h4>
-  <ol>
-    {%- for entry in collections.guides %}
-    <li><a href="{{ entry.url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
-    {%- endfor %}
-  </ol>
-</nav>

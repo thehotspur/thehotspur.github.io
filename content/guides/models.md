@@ -3,6 +3,7 @@ layout = "guide"
 title = "Models and Norman"
 order = 4
 slug = "models"
+description = "Norman maps tables to Pooka classes, and Hotspur generates models with their migrations and tests."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

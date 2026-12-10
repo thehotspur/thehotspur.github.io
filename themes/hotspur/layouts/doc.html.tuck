@@ -1,25 +1,22 @@
 {# SPDX-License-Identifier: Apache-2.0 #}{% extends "base.html.tuck" %}
 {% block body %}
-<div class="wrap reading">
-{% include "partials/doc-nav.html.tuck" %}
-<article class="article">
-  <p class="kicker">Docs</p>
-  <h1>{{ title }}</h1>
-  <div class="prose">
-{{ content | safe }}
-  </div>
-  <nav class="pager" aria-label="More docs">
-    {%- if page.previous %}<a href="{{ page.previous.url }}"><small>Previous</small><strong>← {{ page.previous.title }}</strong></a>{% endif %}
-    {%- if page.next %}<a class="next" href="{{ page.next.url }}"><small>Next</small><strong>{{ page.next.title }} →</strong></a>{% endif %}
-  </nav>
-</article>
-<aside class="toc" aria-label="On this page">
-  <h4>On this page</h4>
-  <ol>
-    {%- for heading in page.outline | where("level", 2) %}
-    <li><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+<div class="wrap notes">
+  <nav class="tabs" aria-label="Field notes">
+    {%- for doc in collections.docs %}
+    <a href="{{ doc.url }}"{% if doc.url == page.url %} aria-current="page"{% endif %}>{{ doc.title }}</a>
     {%- endfor %}
-  </ol>
-</aside>
+    <a href="{{ site.params.apiDocs }}">API reference ↗</a>
+  </nav>
+  <article class="notebook">
+    <p class="label">Field notes</p>
+    <h1>{{ title }}</h1>
+    <div class="prose">
+{{ content | safe }}
+    </div>
+    <nav class="flip" aria-label="More field notes">
+      {%- if page.previous %}<a href="{{ page.previous.url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+      {%- if page.next %}<a href="{{ page.next.url }}">{{ page.next.title }} →</a>{% endif %}
+    </nav>
+  </article>
 </div>
 {% endblock %}

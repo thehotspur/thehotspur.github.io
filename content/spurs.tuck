@@ -1,27 +1,30 @@
 ---
-title = "Spurs"
+title = "Gear"
 description = "Spurs add development tools, an API explorer, an admin panel, live views and error tracking to Hotspur apps."
 ---
 {# SPDX-License-Identifier: Apache-2.0 #}{% extends "base.html.tuck" %}
 {% block body %}
-<div class="wrap listing">
-  <p class="kicker">Spurs</p>
-  <h1>Add a spur</h1>
-  <p class="lede">A spur is a package made for Hotspur apps. Add one by name and Hotspur lists it in <code>[spurs]</code> and keeps your dependencies in step:</p>
-  <pre><code>hotspur add spur backoffice</code></pre>
-  <ul class="spurs">
-    {%- for spur in data.catalogue.spurs %}
-    <li class="spur">
-      <div class="spur-head">
-        <h2><a href="{{ spur.repository }}">{{ spur.name }}</a></h2>
-        <span class="tag {{ spur.kind }}">{{ spur.kind }}</span>
-      </div>
+<section class="wrap page-head">
+  <div>
+    <p class="stamp">Spurs</p>
+    <h1>Gear for the trail</h1>
+    <p class="lede">A spur is a package made for Hotspur apps. Add one by name; Hotspur lists it in <code>[spurs]</code> and keeps your dependencies in step.</p>
+  </div>
+  <img src="/assets/coding.png" alt="The Hotspur mascot, at a laptop" width="240">
+</section>
+<section class="wrap pack">
+  {%- for spur in data.catalogue.spurs %}
+  <article class="luggage-tag">
+    <span class="eyelet" aria-hidden="true"></span>
+    <div class="tag-body">
+      <p class="kind {{ spur.kind }}">{{ spur.kind }}</p>
+      <h2><a href="{{ spur.repository }}">{{ spur.name }}</a></h2>
       <p>{{ spur.description }}.</p>
-      <p class="meta">Latest {{ spur.versions | last }} · Hotspur {{ spur.hotspur }}</p>
-      <pre><code>hotspur add spur {{ spur.name }}</code></pre>
-    </li>
-    {%- endfor %}
-  </ul>
-  <p>Development spurs are for working on an app; runtime spurs run in production too. To list your own spur, see <a href="/docs/spurs/">writing a spur</a>; the list comes from the <a href="{{ site.params.catalogue }}">catalogue</a>.</p>
-</div>
+      <code class="add">hotspur add spur {{ spur.name }}</code>
+      <p class="meta">v{{ spur.versions | last }} · for Hotspur {{ spur.hotspur }}</p>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+<p class="wrap aside-note"><strong>Development</strong> gear is for working on an app; <strong>runtime</strong> gear goes to production too. Made your own? See <a href="/docs/spurs/">making a spur</a>; this list comes from the <a href="{{ site.params.catalogue }}">catalogue</a>.</p>
 {% endblock %}

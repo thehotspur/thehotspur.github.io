@@ -3,6 +3,7 @@ layout = "guide"
 title = "Getting started"
 order = 1
 slug = "getting-started"
+description = "Make a new app, run it, and add the first resource."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

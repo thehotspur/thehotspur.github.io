@@ -3,6 +3,7 @@ layout = "guide"
 title = "Sessions and accounts"
 order = 6
 slug = "sessions-and-accounts"
+description = "Sessions remember a visitor between requests, and accounts add sign-up, sign-in and password reset."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

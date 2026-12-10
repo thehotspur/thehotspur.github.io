@@ -3,6 +3,7 @@ layout = "guide"
 title = "Uploads and storage"
 order = 8
 slug = "uploads"
+description = "Files arrive on disk as they are sent, under limits, and the app keeps the ones it wants."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

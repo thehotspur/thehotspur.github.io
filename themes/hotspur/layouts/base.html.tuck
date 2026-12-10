@@ -6,7 +6,7 @@
   {%- set summaryText = (description | default(site.params.description)) | strip_tags %}
   <title>{% if title and title != "Hotspur" %}{{ title | strip_tags }} · Hotspur{% else %}Hotspur · {{ site.params.tagline }}{% endif %}</title>
   <meta name="description" content="{{ summaryText }}">
-  <meta name="theme-color" content="#211C1B">
+  <meta name="theme-color" content="#30463d">
   <link rel="canonical" href="{{ site.base_url }}{{ page.url }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.base_url }}{{ page.url }}">
@@ -18,10 +18,53 @@
   <link rel="stylesheet" href="{{ '/css/site.css' | asset }}">
 </head>
 <body>
-  {% include "partials/header.html.tuck" %}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="28" height="29"><span>Hotspur</span></a>
+      <nav class="signposts" aria-label="Main">
+        {%- for item in site.params.nav %}
+        <a class="sign" href="{{ item.url }}"{% if page.url and (page.url | starts_with(item.url)) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {%- endfor %}
+        <a class="sign plain" href="{{ site.params.github }}">GitHub</a>
+      </nav>
+    </div>
+  </header>
   <main id="main">
     {% block body %}{{ content | safe }}{% endblock %}
   </main>
-  {% include "partials/footer.html.tuck" %}
+  <footer class="camp">
+    <div class="wrap camp-grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo-icon-orange.svg" alt="" width="30" height="30"><span>Hotspur</span></a>
+        <p>{{ site.params.tagline }}<br>Version {{ site.params.version }}.</p>
+      </div>
+      <div>
+        <h4>The trail</h4>
+        <a href="/guides/getting-started/">Trailhead</a>
+        <a href="/guides/">All the guides</a>
+        <a href="/guides/deploying/">Deploying</a>
+      </div>
+      <div>
+        <h4>Field notes</h4>
+        <a href="/docs/installation/">Installation</a>
+        <a href="/docs/command-line/">Command line</a>
+        <a href="{{ site.params.apiDocs }}">API reference</a>
+      </div>
+      <div>
+        <h4>Gear</h4>
+        <a href="/spurs/">Spurs</a>
+        <a href="/docs/spurs/">Making a spur</a>
+        <a href="{{ site.params.catalogue }}">Catalogue</a>
+      </div>
+      <div>
+        <h4>Basecamp</h4>
+        <a href="{{ site.params.github }}">GitHub</a>
+        <a href="{{ site.params.github }}/releases">Releases</a>
+        <a href="https://pooka.run">Pooka</a>
+      </div>
+    </div>
+    <p class="wrap fine">© {{ site.params.year }} Hotspur · Apache License, Version 2.0</p>
+  </footer>
 </body>
 </html>

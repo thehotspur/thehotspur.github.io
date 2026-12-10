@@ -3,6 +3,7 @@ layout = "guide"
 title = "Forms and validation"
 order = 5
 slug = "forms"
+description = "Browser forms post fields that Hotspur reads, checks for a CSRF token, and hands to your action as typed values or a list of problems."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

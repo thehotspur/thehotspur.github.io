@@ -3,15 +3,12 @@ layout = "guide"
 title = "Spurs"
 order = 16
 slug = "spurs"
+description = "Spurs add ready-made parts to an app."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-Spurs add ready-made parts to an app.
-
-## Spurs
-
-Spurs extend an app with ready-made parts: `backstage` (the development
+Spurs add ready-made parts to an app: `backstage` (the development
 dashboard and mail preview), `blueprint` (the API explorer), `backoffice` (an
 admin panel), `lively` (live views) and `blackbox`. List the ones an app
 uses in a `[spurs]` section of `pooka.toml`:

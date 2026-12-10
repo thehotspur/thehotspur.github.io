@@ -1,0 +1,11 @@
+{# SPDX-License-Identifier: Apache-2.0 #}<ol class="trail{% if teasers %} with-teasers{% endif %}">
+  {%- for guide in collections.guides %}
+  <li class="stop{% if loop.first %} start{% endif %}{% if loop.last %} finish{% endif %}">
+    <a href="{{ guide.url }}">
+      <span class="marker">{% if loop.last %}⚑{% else %}{{ loop.index }}{% endif %}</span>
+      <span class="stop-title">{{ guide.title }}</span>
+      {%- if teasers %}<span class="teaser">{{ guide.description }}</span>{% endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ol>

@@ -3,6 +3,7 @@ layout = "guide"
 title = "Live updates"
 order = 10
 slug = "live-updates"
+description = "Pages can change while they are open: messages on channels, server-rendered region updates, and live views that keep their state on the server."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

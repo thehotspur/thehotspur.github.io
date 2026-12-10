@@ -3,6 +3,7 @@ layout = "guide"
 title = "Development tools"
 order = 15
 slug = "development-tools"
+description = "In development, Hotspur explains failures in the browser, logs each request, and offers pages that show what the app is doing."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

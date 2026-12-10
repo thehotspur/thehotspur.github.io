@@ -3,6 +3,7 @@ layout = "guide"
 title = "Security"
 order = 13
 slug = "security"
+description = "Hotspur's defaults protect an app without configuration: signed sessions, CSRF checks, request limits and security headers."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

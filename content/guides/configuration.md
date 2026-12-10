@@ -3,6 +3,7 @@ layout = "guide"
 title = "Configuration"
 order = 12
 slug = "configuration"
+description = "Settings live in config/<environment>.toml, can be overridden from the environment, and are read once at start-up."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

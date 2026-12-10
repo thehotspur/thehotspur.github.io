@@ -3,6 +3,7 @@ layout = "guide"
 title = "Deploying"
 order = 14
 slug = "deploying"
+description = "hotspur build compiles the app with production settings and stages everything it needs to run."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

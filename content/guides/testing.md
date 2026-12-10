@@ -3,6 +3,7 @@ layout = "guide"
 title = "Testing"
 order = 11
 slug = "testing"
+description = "Hotspur apps test with pooka test, one module per file in test/."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->

@@ -1,25 +1,45 @@
 {# SPDX-License-Identifier: Apache-2.0 #}{% extends "base.html.tuck" %}
 {% block body %}
-<div class="wrap reading">
-{% include "partials/guide-nav.html.tuck" %}
-<article class="article">
-  <p class="kicker">Guides</p>
-  <h1>{{ title }}</h1>
-  <div class="prose">
-{{ content | safe }}
-  </div>
-  <nav class="pager" aria-label="More guides">
-    {%- if page.previous %}<a href="{{ page.previous.url }}"><small>Previous</small><strong>← {{ page.previous.title }}</strong></a>{% endif %}
-    {%- if page.next %}<a class="next" href="{{ page.next.url }}"><small>Next</small><strong>{{ page.next.title }} →</strong></a>{% endif %}
+{%- set total = collections.guides | length %}
+<div class="wrap stretch">
+  <nav class="progress" aria-label="The trail">
+    <a class="back" href="/guides/">The trail</a>
+    <ol>
+      {%- for guide in collections.guides %}
+      <li><a href="{{ guide.url }}" title="{{ loop.index }}. {{ guide.title }}"{% if guide.url == page.url %} aria-current="page"{% endif %}><span class="visually-hidden">{{ guide.title }}</span></a></li>
+      {%- endfor %}
+    </ol>
+    {%- for guide in collections.guides %}{% if guide.url == page.url %}<span class="count">Stop {{ loop.index }} of {{ total }}</span>{% endif %}{% endfor %}
   </nav>
-</article>
-<aside class="toc" aria-label="On this page">
-  <h4>On this page</h4>
-  <ol>
-    {%- for heading in page.outline | where("level", 2) %}
-    <li><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
-    {%- endfor %}
-  </ol>
-</aside>
+  <article class="article">
+    <h1>{{ title }}</h1>
+    {%- set stretches = page.outline | where("level", 2) %}
+    {%- if stretches | length %}
+    <details class="stretches">
+      <summary>On this stretch</summary>
+      <ol>
+        {%- for heading in stretches %}<li><a href="#{{ heading.id }}">{{ heading.text }}</a></li>{% endfor %}
+      </ol>
+    </details>
+    {%- endif %}
+    <div class="prose">
+{{ content | safe }}
+    </div>
+  </article>
+  {%- if page.next %}
+  <nav class="signs" aria-label="Along the trail">
+    {%- if page.previous %}<a class="sign-back" href="{{ page.previous.url }}"><small>Back to</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    <a class="sign-on" href="{{ page.next.url }}"><small>Next stop</small>{{ page.next.title }}</a>
+  </nav>
+  {%- else %}
+  <section class="summit">
+    <img src="/assets/waving.png" alt="" width="180">
+    <div>
+      <h2>You reached the end of the trail.</h2>
+      <p>Pack some <a href="/spurs/">gear</a> for the next trip, or keep the <a href="/docs/">field notes</a> close.</p>
+      {%- if page.previous %}<p><a href="{{ page.previous.url }}">← Back to {{ page.previous.title }}</a></p>{% endif %}
+    </div>
+  </section>
+  {%- endif %}
 </div>
 {% endblock %}

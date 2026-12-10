@@ -3,6 +3,7 @@ layout = "guide"
 title = "Jobs, mail and storage"
 order = 9
 slug = "jobs-and-mail"
+description = "Work that should not hold up a request runs later as a job, and mail goes out through jobs."
 ---
 
 <!-- SPDX-License-Identifier: Apache-2.0 -->
