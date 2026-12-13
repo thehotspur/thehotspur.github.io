@@ -21,9 +21,10 @@ lively = { path = "../lively" }
 
 A version names a release in the spur catalogue; a `path` or a `git`
 table points at a spur directly. Pooka ignores `[spurs]`, so Hotspur keeps
-a matching block in `[dependencies]`, between two comment lines. Add a
-spur with `hotspur add spur backoffice`, which also copies its templates and
-shows how to mount it, or edit `[spurs]` and run `hotspur spurs sync`.
+a matching block in `[dependencies]`, between two comment lines. Install a
+spur with `hotspur install backstage`, which adds it, copies its templates
+and mounts it in `application.pooka`. `hotspur add spur NAME` only adds it,
+and you can also edit `[spurs]` and run `hotspur spurs sync`.
 `hotspur serve`, `build`, `setup` and `routes` sync it too.
 
 Write a spur of your own with `hotspur new spur NAME`. A spur is a Pooka

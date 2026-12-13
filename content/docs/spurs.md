@@ -32,11 +32,12 @@ say not to edit it. `hotspur spurs sync` rewrites the block; `setup`,
 Beside its `pooka.toml`, a spur has a `spur.toml`:
 
 ```toml
-name = "backoffice"
-hotspur = ">= 0.1.0 and < 0.2.0"
-kind = "runtime"
+name = "backstage"
+hotspur = ">= 0.2.0 and < 1.0.0"
+kind = "development"
+install = "mount"
 usage = """
-backoffice.mount(application, backoffice.Admin("/admin", "My admin", [sqlite.table(db, "books")]))
+backstage.mount(application)
 """
 ```
 
@@ -45,11 +46,27 @@ backoffice.mount(application, backoffice.Admin("/admin", "My admin", [sqlite.tab
 | `name` | The spur's name, the same as its package |
 | `hotspur` | The Hotspur versions it works with |
 | `kind` | `development` for tools used while working on an app, `runtime` for parts that run in production |
-| `usage` | The code `hotspur add spur` shows after adding it |
+| `usage` | The code shown after adding it, when it is not mounted for you |
+| `install` | How `hotspur install` mounts it: `"mount"` wraps the app in `NAME.mount(...)`; `"hotspur COMMAND"` runs that command, as backoffice does with `"hotspur admin install"`; without it, the usage is shown |
 
 Files under `templates/` are copied into the app when it adds the spur;
 files already there are left alone. `hotspur new spur NAME` creates this
 layout with a README, a CHANGELOG and a passing test.
+
+## Mounting
+
+`hotspur install NAME` adds the spur and, for `install = "mount"`, edits
+`src/APP/application.pooka`: it imports the spur and wraps the app,
+
+```pooka
+app.Ready(backstage.mount(server.Application(routes.all(), [shared], [], environment, True)))
+```
+
+so `mount(application: app.Application) -> app.Application` is the one
+function such a spur needs. Use `application.with_routes` and
+`application.with_middleware` to add to the app; they keep an API app an
+API app. A spur that adds a development page registers it with
+`hotspur/tools`, and the backstage dashboard lists what is registered.
 
 ## The catalogue
 
@@ -62,8 +79,8 @@ The [catalogue](https://github.com/thehotspur/catalogue) is a
   "repository": "https://github.com/thehotspur/backoffice",
   "description": "An admin panel for Hotspur apps",
   "kind": "runtime",
-  "hotspur": ">= 0.1.0 and < 0.2.0",
-  "versions": ["0.1.0"]
+  "hotspur": ">= 0.2.0 and < 1.0.0",
+  "versions": ["0.1.0", "0.2.0"]
 }
 ```
 

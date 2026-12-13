@@ -17,7 +17,7 @@ command. Run the commands from the app's directory, except `new`.
 | `hotspur new NAME` | Create an HTML app in a new directory |
 | `hotspur new NAME --api` | Create a JSON API app |
 | `hotspur setup` | Download dependencies and create or migrate the development database |
-| `hotspur install PACKAGE[@VERSION]` | Add a Hex package with `pooka add` |
+| `hotspur install NAME[@VERSION]` | Add a spur and mount it, or add a Hex package with `pooka add` |
 | `hotspur version` | Print the version and say if a newer release is out |
 | `hotspur --version` | Print only the version |
 
@@ -69,8 +69,9 @@ database path.
 
 | Command | What it does |
 | --- | --- |
-| `hotspur add spur NAME[@VERSION]` | Add a spur from the catalogue |
-| `hotspur add spur NAME --path DIR` | Add a spur from a local directory |
+| `hotspur install NAME[@VERSION]` | Add a spur from the catalogue and mount it in `application.pooka` |
+| `hotspur add spur NAME[@VERSION]` | Add a spur without mounting it |
+| `hotspur install NAME --path DIR` | Add and mount a spur from a local directory |
 | `hotspur spurs sync` | Bring `[dependencies]` in line with `[spurs]` |
 | `hotspur new spur NAME` | Create a spur with a passing test |
 | `hotspur publish spur [--dry-run]` | List this spur's version in the catalogue |
