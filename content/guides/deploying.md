@@ -34,3 +34,7 @@ with `erl`, so the server needs Erlang/OTP but not Pooka.
 
 Run the app under a service manager such as systemd, which restarts it if
 it stops. Logs go to standard output.
+
+Every app answers `GET /up` with `200 ok`, so a load balancer, container
+health check or uptime monitor has something to ask. To check more, such as
+the database, declare your own `/up` route; it answers instead.
