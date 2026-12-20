@@ -31,7 +31,7 @@ hotspur new catalogue --api
 ```
 
 Each project depends on Hotspur from Hex, in the range that matches the
-command-line tool you installed: `hotspur = ">= 0.2.0 and < 1.0.0"`.
+command-line tool you installed: `hotspur = ">= 0.3.0 and < 1.0.0"`.
 
 Working on Hotspur itself? Run `pooka export escript` in a checkout and use
 `build/hotspur` from there: new projects then depend on that checkout by

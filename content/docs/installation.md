@@ -57,5 +57,5 @@ pooka add hotspur
 
 Releases are `0.x.0` for now, and any minor release may change the API;
 the CHANGELOG says how. New projects ask for any release from the one that
-made them up to 1.0, such as `hotspur = ">= 0.2.0 and < 1.0.0"`, and
+made them up to 1.0, such as `hotspur = ">= 0.3.0 and < 1.0.0"`, and
 `pooka.lock` keeps the version you have until you update it.
